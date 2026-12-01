@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-01T15:00Z",
+ "updated": "2026-12-01T16:00Z",
  "today": "2026-12-01",
- "total": 1244,
+ "total": 1245,
  "active": 24,
  "streak": 6,
  "busiest": 148,
@@ -11,19 +11,19 @@
  "month_days": 30,
  "stats": {
   "commit": {
-   "today": 25,
-   "month": 1244
+   "today": 26,
+   "month": 1245
   },
   "merged": {
-   "today": 10,
-   "month": 277
+   "today": 11,
+   "month": 278
   },
   "pr": null,
   "review": null,
   "lines": {
    "today": 6632,
-   "month": 395229,
-   "month_raw": 440926
+   "month": 395361,
+   "month_raw": 441058
   },
   "repos": {
    "today": 2,
@@ -167,13 +167,13 @@
   },
   {
    "date": "2026-12-01",
-   "count": 25
+   "count": 26
   }
  ],
  "identity": "work",
  "clones": 12,
- "fetch_failed": 0,
- "partial": false,
+ "fetch_failed": 3,
+ "partial": true,
  "levels": [
   4,
   4,
