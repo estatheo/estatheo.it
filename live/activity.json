@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T14:00Z",
+ "updated": "2026-12-18T15:00Z",
  "today": "2026-12-18",
  "total": 1136,
  "active": 23,
@@ -172,8 +172,8 @@
  ],
  "identity": "work",
  "clones": 13,
- "fetch_failed": 0,
- "partial": false,
+ "fetch_failed": 1,
+ "partial": true,
  "levels": [
   4,
   3,
