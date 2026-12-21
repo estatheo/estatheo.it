@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T10:00Z",
+ "updated": "2026-12-21T11:00Z",
  "today": "2026-12-21",
  "total": 1138,
  "active": 22,
@@ -15,15 +15,15 @@
    "month": 1138
   },
   "merged": {
-   "today": 14,
-   "month": 249
+   "today": 16,
+   "month": 251
   },
   "pr": null,
   "review": null,
   "lines": {
-   "today": 1645,
-   "month": 182083,
-   "month_raw": 228716
+   "today": 2943,
+   "month": 183381,
+   "month_raw": 230014
   },
   "repos": {
    "today": 2,
