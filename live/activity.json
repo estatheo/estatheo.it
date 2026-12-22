@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T05:00Z",
+ "updated": "2026-12-22T08:00Z",
  "today": "2026-12-22",
  "total": 1170,
  "active": 22,
@@ -15,15 +15,15 @@
    "month": 1170
   },
   "merged": {
-   "today": 0,
-   "month": 253
+   "today": 3,
+   "month": 256
   },
   "pr": null,
   "review": null,
   "lines": {
    "today": 0,
-   "month": 187652,
-   "month_raw": 234446
+   "month": 187863,
+   "month_raw": 234657
   },
   "repos": {
    "today": 0,
@@ -172,7 +172,7 @@
  ],
  "identity": "work",
  "clones": 13,
- "fetch_failed": 3,
+ "fetch_failed": 2,
  "partial": true,
  "levels": [
   4,
