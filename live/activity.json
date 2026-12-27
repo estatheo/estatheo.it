@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-27T00:00Z",
- "today": "2026-12-26",
- "total": 1223,
- "active": 23,
+ "updated": "2026-12-27T10:00Z",
+ "today": "2026-12-27",
+ "total": 1213,
+ "active": 22,
  "streak": 6,
  "busiest": 184,
  "sources": [
@@ -11,27 +11,27 @@
  "month_days": 30,
  "stats": {
   "commit": {
-   "today": 87,
-   "month": 1223
+   "today": 0,
+   "month": 1213
   },
   "merged": {
-   "today": 9,
-   "month": 216
+   "today": 0,
+   "month": 207
   },
   "pr": null,
   "review": null,
   "lines": {
-   "today": 1354,
-   "month": 93631,
-   "month_raw": 135115
+   "today": 0,
+   "month": 91213,
+   "month_raw": 129600
   },
   "repos": {
-   "today": 2,
+   "today": 0,
    "month": 4
   },
   "active": {
-   "today": 1,
-   "month": 23
+   "today": 0,
+   "month": 22
   }
  },
  "counters": [
@@ -49,10 +49,6 @@
   ]
  ],
  "days": [
-  {
-   "date": "2026-11-27",
-   "count": 10
-  },
   {
    "date": "2026-11-28",
    "count": 11
@@ -168,15 +164,18 @@
   {
    "date": "2026-12-26",
    "count": 87
+  },
+  {
+   "date": "2026-12-27",
+   "count": 0
   }
  ],
  "identity": "work",
  "clones": 13,
- "fetch_failed": 0,
- "partial": false,
+ "fetch_failed": 3,
+ "partial": true,
  "levels": [
   2,
-  2,
   0,
   3,
   3,
@@ -196,7 +195,7 @@
   4,
   4,
   4,
-  3,
+  2,
   0,
   0,
   4,
@@ -204,6 +203,7 @@
   4,
   4,
   1,
-  4
+  4,
+  0
  ]
 }
