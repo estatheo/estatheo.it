@@ -10,4 +10,4 @@
 
 ## Sails
 
-- [Sails](https://estatheo.it/sails/): a free incremental (idle) game in the browser, drawn in text characters. A pirate-age harbour grows from a borrowed boat to a crown over seven stages: the jetty, the ship, the crew, trading, privateering, governing islands, and the council and the crown. Small active games plus automation, upgrades, a skill tree, fleets and loot ranks. In an invitation playtest with a daily password, one stage added a week; no release date yet. The page describes the game in plain text; the game itself is encrypted behind the password.
+- [Sails](https://estatheo.it/sails/): a free incremental (idle) game in the browser, drawn in text characters. A pirate-age harbour grows from a borrowed boat to a crown over seven stages: the jetty, the ship, the crew, trading, privateering, governing islands, and the council and the crown. Small active games plus automation, upgrades, a skill tree, fleets and loot ranks. In an invitation playtest with a daily password, one stage added a week; no release date yet. The page is a short placeholder with the password box; the game itself is encrypted behind the password.

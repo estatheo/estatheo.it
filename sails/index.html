@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- The public landing of Sails (docs/release-sails.md). tools/pack-sails.mjs fills the two sails: comments below:
-     the playtest box, and the encrypted game with the script that opens it. Everything else here is public text. -->
+<!-- The Sails page (docs/release-sails.md): the small placeholder with the password box. tools/pack-sails.mjs fills the
+     two sails: comments below: the box (open, or "opens soon"), and the encrypted game with the script that opens it. -->
 <title>Sails: a pirate idle game in your browser, in words and ink</title>
 <meta name="description" content="Sails is a free idle game in your browser, told in words and ink: fish, trade, raid and govern your way from a borrowed boat to a crown in seven stages.">
 <meta name="robots" content="index, follow">
@@ -29,172 +29,64 @@
 <meta name="twitter:image:alt" content="Sails, an idle game in words and ink: from a borrowed boat to a crown, in seven stages. A sailing boat drawn in text characters on cream paper.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Sails","url":"https://estatheo.it/sails/","description":"An incremental (idle) game in words and ink that runs in the browser. A pirate-age harbour grows from a borrowed boat to a crown over seven stages: the jetty, the ship, the crew, trading, privateering, governing islands, and the council and the crown.","genre":["Incremental game","Idle game"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","inLanguage":"en-GB","isAccessibleForFree":true,"author":{"@type":"Person","name":"Theodor Chichirita","url":"https://estatheo.it/"},"image":"https://estatheo.it/sails/og.png","screenshot":["https://estatheo.it/sails/img/stage1-jetty-1024.webp","https://estatheo.it/sails/img/stage3-at-sea-1024.webp","https://estatheo.it/sails/img/stage4-market-1024.webp","https://estatheo.it/sails/img/stage7-council-1024.webp"],"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP","url":"https://estatheo.it/sails/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The playtest is free, with no ads and nothing to buy. You need the day's word to open it."}},{"@type":"Question","name":"Does it run in the browser?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sails is one web page: nothing to download or install. It needs a recent browser (Chrome or Edge 80 or later, Firefox 113 or later, Safari 16.4 or later) and saves your game in that browser. Once open, it needs no connection."}},{"@type":"Question","name":"Is there an offline or idle mode?","acceptedAnswer":{"@type":"Answer","text":"Yes, in the idle-game sense. With the page shut, time away is counted: up to 2 hours at first, 4 with the Night watch and 8 once the warehouse is built. Your boats come home once and wait at the quay. Gates and big choices wait for you."}},{"@type":"Question","name":"How long is it?","acceptedAnswer":{"@type":"Answer","text":"About twelve hours of active play for all seven stages, and about five for stages 1 to 4, measured with scripted test players; a person usually takes longer. An idle game is also meant to be lived with over weeks, a few minutes at a time."}},{"@type":"Question","name":"When is the full release?","acceptedAnswer":{"@type":"Answer","text":"There is no date yet. The playtest adds one stage a week; the full release follows once all seven stages are in and tested."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Sails","url":"https://estatheo.it/sails/","description":"An incremental (idle) game in words and ink that runs in the browser. A pirate-age harbour grows from a borrowed boat to a crown over seven stages: the jetty, the ship, the crew, trading, privateering, governing islands, and the council and the crown.","genre":["Incremental game","Idle game"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","inLanguage":"en-GB","isAccessibleForFree":true,"author":{"@type":"Person","name":"Theodor Chichirita","url":"https://estatheo.it/"},"image":"https://estatheo.it/sails/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP","url":"https://estatheo.it/sails/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Theodor Chichirita","item":"https://estatheo.it/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://estatheo.it/projects/"},{"@type":"ListItem","position":3,"name":"Sails","item":"https://estatheo.it/sails/"}]}</script>
 <style id="sails-lock-style">
-:root { --paper: #efe6d2; --paper2: #e7dcc4; --ink: #2b2118; --muted: #65573f; --line: #c9b994; --miss: #9a3d31; --gold: #b8892a; color-scheme: light; }
+:root { --paper: #efe6d2; --ink: #2b2118; --faint: #8a7b66; --muted: #65573f; --line: #c9b994; --miss: #9a3d31; color-scheme: light; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; }
-a { color: var(--ink); text-underline-offset: 3px; }
-a:hover { text-decoration-thickness: 2px; }
-a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.mono, .crumbs, h2, .label, .lock button, .lock input, .caption-stage, .stages b { font-family: 'Courier New', Courier, ui-monospace, monospace; }
-.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: 6px 10px; }
-.skip:focus { left: 8px; top: 8px; }
-.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
-.crumbs { font-size: 0.8125rem; letter-spacing: 0.08em; color: var(--muted); padding: 1rem 0 0.75rem; border-bottom: 1px solid var(--ink); }
-.crumbs a { color: var(--muted); }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2.5rem; align-items: start; padding: 2.25rem 0 2rem; }
-h1 { margin: 0; font-size: 3.5rem; line-height: 1; font-style: italic; font-weight: 400; }
-.pitch { margin: 0.75rem 0 0; font-size: 1.3125rem; line-height: 1.4; }
-.intro { margin: 1rem 0 0; }
-.lock { margin: 1.5rem 0 0; border: 1px solid var(--line); background: var(--paper2); padding: 1.1rem 1.25rem 0.9rem; }
-.lock h2 { margin: 0 0 0.6rem; }
-.lock p { margin: 0.4rem 0 0; }
-.stages-now { font-size: 1rem; }
-.label { display: block; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin: 0.8rem 0 0.3rem; }
-.row { display: flex; gap: 6px; }
-.lock input[type=password], .lock input[type=text] { flex: 1 1 auto; min-width: 0; font-size: 1rem; color: var(--ink); background: var(--paper); border: 1px solid var(--ink); padding: 0.45rem 0.6rem; margin: 0; border-radius: 0; }
-.lock input[aria-invalid=true] { border-color: var(--miss); }
-.lock button { flex: 0 0 9ch; font-size: 1rem; color: var(--ink); background: transparent; border: 1px solid var(--ink); padding: 0.45rem 0; margin: 0; cursor: pointer; border-radius: 0; }
-.lock button:hover:not(:disabled) { background: rgba(43, 33, 24, 0.1); }
-.lock button:disabled { color: var(--muted); border-color: var(--muted); cursor: default; }
-.show { display: inline-flex; align-items: center; gap: 6px; margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--muted); }
-.show input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--ink); }
-.msg { min-height: 2.9em; margin: 0.4rem 0 0; font-size: 0.9375rem; }
-.msg.bad { color: var(--miss); }
-.note { font-style: italic; }
-.small { font-size: 0.9375rem; color: var(--muted); }
-.shot { margin: 0; }
-.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); background: var(--paper2); }
-.shot figcaption { font-size: 0.9375rem; color: var(--muted); margin: 0.5rem 0 0; }
-.caption-stage { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); margin-right: 0.4em; }
-section { border-top: 1px dashed var(--line); padding: 1.75rem 0 0.5rem; }
-h2 { margin: 0 0 0.9rem; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
-h3 { margin: 1.25rem 0 0.25rem; font-size: 1.125rem; font-weight: 700; }
-.text { max-width: 42rem; }
-.text p { margin: 0 0 0.9rem; }
-.stages { margin: 0 0 1rem; padding: 0; list-style: none; counter-reset: st; max-width: 46rem; }
-.stages li { position: relative; padding: 0.35rem 0 0.35rem 2.6rem; border-bottom: 1px dotted var(--line); counter-increment: st; }
-.stages li::before { content: counter(st); position: absolute; left: 0; top: 0.35rem; width: 1.8rem; text-align: center; font-family: 'Courier New', Courier, monospace; border: 1px solid var(--ink); line-height: 1.5rem; height: 1.6rem; }
-.stages b { font-size: 0.9375rem; letter-spacing: 0.04em; }
-.plays { margin: 0 0 1rem; padding: 0 0 0 1.1rem; max-width: 46rem; }
-.plays li { margin: 0 0 0.6rem; }
-.plays li::marker { content: '~ '; font-family: 'Courier New', Courier, monospace; color: var(--muted); }
-.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0 0 1rem; }
-.faq h3:first-of-type { margin-top: 0; }
-.faq p { margin: 0 0 0.5rem; }
-footer { border-top: 1px solid var(--ink); margin: 2rem 0 0; padding: 1rem 0 2.5rem; }
-footer p { margin: 0.25rem 0; }
-@media (max-width: 54rem) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-top: 1.5rem; }
-  .gallery { grid-template-columns: minmax(0, 1fr); }
-  h1 { font-size: 3rem; }
-  .pitch { font-size: 1.1875rem; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+  padding: 2rem 1.25rem; background: var(--paper); color: var(--ink);
+  font: 400 1.125rem/1.6 'Iowan Old Style', Palatino, Georgia, serif;
 }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+main { width: 100%; max-width: 36rem; text-align: center; }
+pre { margin: 0 auto 2rem; font: 400 0.8125rem/1.35 ui-monospace, Menlo, monospace; color: var(--faint); white-space: pre; display: inline-block; text-align: left; }
+h1 { margin: 0; font-size: 1.75rem; font-weight: 400; letter-spacing: 0.02em; }
+p { margin: 0.75rem 0 0; }
+hr { width: 6rem; margin: 1.5rem auto; border: 0; border-top: 1px solid var(--line); }
+a { color: var(--ink); text-underline-offset: 3px; }
+a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.small { font-size: 0.9375rem; color: var(--faint); }
+.lock { margin: 1.5rem auto 0; max-width: 20rem; }
+.lock form { margin: 0; }
+.row { display: flex; gap: 6px; }
+.lock input { flex: 1 1 auto; min-width: 0; font: 400 1rem/1.4 ui-monospace, Menlo, monospace; color: var(--ink); background: transparent; border: 1px solid var(--ink); padding: 0.45rem 0.6rem; margin: 0; border-radius: 0; }
+.lock input[aria-invalid=true] { border-color: var(--miss); }
+.lock button { flex: 0 0 8ch; font: 400 1rem/1.4 ui-monospace, Menlo, monospace; color: var(--ink); background: transparent; border: 1px solid var(--ink); padding: 0.45rem 0; margin: 0; cursor: pointer; border-radius: 0; }
+.lock button:hover:not(:disabled) { background: rgba(43, 33, 24, 0.08); }
+.lock input:disabled, .lock button:disabled { color: var(--faint); border-color: var(--line); cursor: default; }
+.msg { min-height: 1.6em; margin: 0.5rem 0 0; font-size: 0.9375rem; color: var(--faint); }
+.msg.bad { color: var(--miss); }
+.lock .small { margin: 0.25rem 0 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">estatheo.it</a> / <a href="/projects/#sails">projects</a> / <span aria-current="page">sails</span></nav>
-<main id="main">
-
-<div class="hero">
-  <div>
-    <h1>Sails</h1>
-    <p class="pitch">An idle game in words and ink: grow a pirate-age harbour from a borrowed boat to a crown.</p>
-    <p class="intro">Sails is a free incremental game that runs in your browser. The world is drawn in text characters, ASCII art on cream paper; the numbers grow, new trades open, and the work you once did by hand passes to the people you hire.</p>
-    <div class="lock" id="playtest" role="region" aria-labelledby="lock-h">
-<h2 id="lock-h">The playtest</h2>
-<p class="stages-now">The playtest opens soon: stages 1-4 first, then one more each week.</p>
-<p class="note">Once it opens, ask Theo for today's word.</p>
+<main>
+<pre aria-hidden="true">           |&gt;
+           |
+          /|\
+         / | \
+        /  |  \
+       /___|___\
+   ________|________
+   \_______________/
+ ~~~~  ~~~~~  ~~~~  ~~~~~</pre>
+<h1>Sails</h1>
+<p>An idle game in words and ink. A playtest: ask Theo for today's word.</p>
+<div class="lock" id="playtest">
+<form id="lockform" autocomplete="off">
+<label class="sr" for="word">Today's word</label>
+<div class="row"><input id="word" name="word" type="password" placeholder="today's word" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required disabled><button id="open" type="submit" disabled>Open</button></div>
+</form>
+<p id="msg" class="msg" role="status" aria-live="polite">The playtest opens soon.</p>
+<p class="small stages-now">Stages 1-4 now, one more each week.</p>
 </div>
-  </div>
-  <figure class="shot">
-    <img src="/sails/img/stage4-market-1024.webp" srcset="/sails/img/stage4-market-640.webp 640w, /sails/img/stage4-market-1024.webp 1024w" sizes="(max-width: 54rem) 100vw, 36rem" width="1024" height="718" fetchpriority="high" alt="The market at Latch in stage 4: town houses, a stall, a hall and an inn drawn in text characters above a quay, two people asking for a cargo and a factor, and below them stacks of trade goods with their prices marked in colour, beside an empty hold to fill.">
-    <figcaption><span class="caption-stage">Stage 4</span>Trading at Latch: buy cheap in one town, sell dear in the next.</figcaption>
-  </figure>
-</div>
-
-<section id="what" aria-labelledby="what-h">
-  <h2 id="what-h">What the game is</h2>
-  <div class="text">
-    <p>You start at the end of a jetty in fog, with a borrowed rowing boat and an old man who has lost his hat. You row out, bring back what floats and sell it on the quay. Over seven stages that small harbour becomes a fleet, a company, a string of islands and, at the end, a seat at the council and a crown. Each stage changes what you do, not only how big the numbers are.</p>
-  </div>
-  <ol class="stages">
-    <li><b>The jetty.</b> A rowing boat, the lamp and the fog. Row out, grab what floats, open boxes on the quay.</li>
-    <li><b>The ship.</b> Your own ship and five ranks to climb, each ship with its own tree of upgrades.</li>
-    <li><b>The crew.</b> A great ship, a dozen people with one job each, and a prize to take.</li>
-    <li><b>Trading.</b> Three to five ships and three towns' markets: cargoes, prices and convoys.</li>
-    <li><b>Privateering.</b> Squadrons and letters of marque; fights at sea planned at the chart.</li>
-    <li><b>Governing islands.</b> Five islands that work for you, their stores and their sieges.</li>
-    <li><b>The council and the crown.</b> Sessions of the council at Redstair, seals to win, and the crown.</li>
-  </ol>
-</section>
-
-<section id="how" aria-labelledby="how-h">
-  <h2 id="how-h">How it plays</h2>
-  <ul class="plays">
-    <li><strong>Small games when you are there.</strong> Row out before the lamp burns low, choose what to pick up, pack the hold so one more piece fits, prise open boxes whose lids jam, and fight off raiders.</li>
-    <li><strong>Automation when you are not.</strong> Helpers take over one job at a time: a chalked route that sails itself, a stall that sells while you are out, stewards who run a stage you have passed.</li>
-    <li><strong>Upgrades and a skill tree.</strong> Every ship has its own tree of upgrades, and a star chart (the skill tree) grows with your rank, from Skipper to Captain, Commodore, Admiral, Governor and beyond.</li>
-    <li><strong>Fleets.</strong> From stage 4 you buy and build hulls in five classes, give them captains and send them out in squadrons.</li>
-    <li><strong>Loot ranks.</strong> Finds are graded from plain to wondrous, and trade goods carry their rank as a colour on their frames and names.</li>
-    <li><strong>Time away counts.</strong> Shut the page and come back later: the boats come home and the stores fill, up to a cap you can raise.</li>
-  </ul>
-</section>
-
-<section id="pictures" aria-labelledby="pictures-h">
-  <h2 id="pictures-h">Pictures from the game</h2>
-  <div class="gallery">
-    <figure class="shot">
-      <img src="/sails/img/stage1-jetty-1024.webp" srcset="/sails/img/stage1-jetty-640.webp 640w, /sails/img/stage1-jetty-1024.webp 1024w" sizes="(max-width: 54rem) 100vw, 21rem" width="1024" height="718" loading="lazy" decoding="async" alt="The jetty in stage 1: a lamp on a post and a small rowing boat on a grey sea, drawn in text characters. Below, an old fisherman asks you to row out and bring back his hat, and a Cast off button waits.">
-      <figcaption><span class="caption-stage">Stage 1</span>The jetty, the lamp and your borrowed boat.</figcaption>
-    </figure>
-    <figure class="shot">
-      <img src="/sails/img/stage3-at-sea-1024.webp" srcset="/sails/img/stage3-at-sea-640.webp 640w, /sails/img/stage3-at-sea-1024.webp 1024w" sizes="(max-width: 54rem) 100vw, 21rem" width="1024" height="718" loading="lazy" decoding="async" alt="At sea in stage 3: a two-masted ship drawn in text characters on the drying banks, a lamp bar counting down the seconds left, a hold grid with a captain's box in it, and buttons to leap off, wade in or sail home.">
-      <figcaption><span class="caption-stage">Stage 3</span>At sea with the crew: pack the hold before the lamp runs out.</figcaption>
-    </figure>
-    <figure class="shot">
-      <img src="/sails/img/stage7-council-1024.webp" srcset="/sails/img/stage7-council-640.webp 640w, /sails/img/stage7-council-1024.webp 1024w" sizes="(max-width: 54rem) 100vw, 21rem" width="1024" height="718" loading="lazy" decoding="async" alt="The council at Redstair in stage 7: a dozen towns laid out as seal cards around a bare table, a session timer, and on the right the crown, which wants nine seals.">
-      <figcaption><span class="caption-stage">Stage 7</span>The council and the crown, at the end of the game (not in the playtest yet).</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="like" aria-labelledby="like-h">
-  <h2 id="like-h">If you liked these games</h2>
-  <div class="text">
-    <p>If you liked Kittens Game, A Dark Room, Universal Paperclips or Cookie Clicker, Sails is made in a similar spirit, and it differs in a few ways. Like A Dark Room, it starts small and quiet and lets the world open through what you can do next. Like Kittens Game, it is about a settlement whose jobs you hand over one by one, with many resources that feed each other. Like Universal Paperclips, the game you play at the end is not the one you started. Unlike Cookie Clicker, there is no single big button: the hand work is a set of small games that fade into the background as helpers take over. Sails is its own game by one maker and has no connection with any of these.</p>
-  </div>
-</section>
-
-<section id="faq" class="faq" aria-labelledby="faq-h">
-  <h2 id="faq-h">Questions</h2>
-  <div class="text">
-    <h3>Is it free?</h3>
-    <p>Yes. The playtest is free, with no ads and nothing to buy. You need the day's word to open it.</p>
-    <h3>Does it run in the browser?</h3>
-    <p>Yes. Sails is one web page: nothing to download or install. It needs a recent browser (Chrome or Edge 80 or later, Firefox 113 or later, Safari 16.4 or later) and saves your game in that browser. Once open, it needs no connection.</p>
-    <h3>Is there an offline or idle mode?</h3>
-    <p>Yes, in the idle-game sense. With the page shut, time away is counted: up to 2 hours at first, 4 with the Night watch and 8 once the warehouse is built. Your boats come home once and wait at the quay. Gates and big choices wait for you.</p>
-    <h3>How long is it?</h3>
-    <p>About twelve hours of active play for all seven stages, and about five for stages 1 to 4, measured with scripted test players; a person usually takes longer. An idle game is also meant to be lived with over weeks, a few minutes at a time.</p>
-    <h3>When is the full release?</h3>
-    <p>There is no date yet. The playtest adds one stage a week; the full release follows once all seven stages are in and tested.</p>
-  </div>
-</section>
-
+<hr>
+<p class="small"><a href="/projects/#sails">Back to the projects</a></p>
 </main>
-<footer class="small">
-  <p>Sails is made by <a href="/">Theodor Chichirita</a> in London, built with a team of AI agents he directs. Write to <a href="mailto:hello@estatheo.it">hello@estatheo.it</a>.</p>
-  <p><a href="/projects/#sails">Back to the projects</a></p>
-</footer>
-</div>
 
 </body>
 </html>
