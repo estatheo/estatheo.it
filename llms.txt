@@ -1,0 +1,13 @@
+# estatheo.it
+
+> The personal site of Theodor Chichirita, a software engineer in London: his work since 2015, the projects he is building, and Sails, a browser game in playtest.
+
+## Pages
+
+- [Home](https://estatheo.it/): who Theodor Chichirita is, a short profile and how to get in touch (hello@estatheo.it).
+- [Work](https://estatheo.it/work/): every job so far, from COBOL on a bank mainframe in Padova to co-founding Playter to AI agents at Promenaut.
+- [Projects](https://estatheo.it/projects/): what he is building at the moment, all in progress: a venture factory, hardware, SaaS, software and a game.
+
+## Sails
+
+- [Sails](https://estatheo.it/sails/): a free incremental (idle) game in the browser, drawn in text characters. A pirate-age harbour grows from a borrowed boat to a crown over seven stages: the jetty, the ship, the crew, trading, privateering, governing islands, and the council and the crown. Small active games plus automation, upgrades, a skill tree, fleets and loot ranks. In an invitation playtest with a daily password, one stage added a week; no release date yet. The page is a short placeholder with the password box; the game itself is encrypted behind the password.
